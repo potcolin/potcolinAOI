@@ -25,6 +25,14 @@ qt_add_executable(potcolinAOI
     mainwindow.cpp
     mainwindow.h
     mainwindow.ui
+    src/camera/camera.h
+    src/camera/cameradevice.cpp
+    src/camera/cameradevice.h
+)
+
+target_include_directories(potcolinAOI
+    PRIVATE
+        src
 )
 
 target_link_libraries(potcolinAOI
@@ -33,6 +41,24 @@ target_link_libraries(potcolinAOI
         Qt::Widgets
         spdlog::spdlog
 )
+
+# 构建后把 Qt 运行时（DLL + 平台插件）放到 exe 旁边，这样可以直接双击 exe 运行，
+# 不依赖 Qt Creator 注入的 PATH。
+if(WIN32)
+    get_target_property(_qmake_location Qt6::qmake IMPORTED_LOCATION)
+    get_filename_component(_qt_bin_dir "${_qmake_location}" DIRECTORY)
+    find_program(WINDEPLOYQT_EXECUTABLE windeployqt HINTS "${_qt_bin_dir}")
+
+    if(WINDEPLOYQT_EXECUTABLE)
+        add_custom_command(TARGET potcolinAOI POST_BUILD
+            COMMAND "${WINDEPLOYQT_EXECUTABLE}"
+                --no-translations
+                "$<TARGET_FILE:potcolinAOI>"
+        )
+    else()
+        message(WARNING "windeployqt 未找到，exe 无法脱离 Qt Creator 单独运行")
+    endif()
+endif()
 
 install(TARGETS potcolinAOI
     BUNDLE DESTINATION .
