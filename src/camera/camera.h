@@ -2,6 +2,7 @@
 #define CAMERA_H
 
 #include <QObject>
+#include <QString>
 
 class Camera : public QObject
 {
@@ -17,6 +18,14 @@ public:
 
     virtual bool open() = 0;
     virtual bool close() = 0;
+
+    QString message() const { return _message; }
+
+protected:
+    void setMessage(const QString &message) { _message = message; }
+
+private:
+    QString _message;
 };
 
 #endif // CAMERA_H

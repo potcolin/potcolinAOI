@@ -9,15 +9,18 @@ class MainWindow;
 }
 QT_END_NAMESPACE
 
+class Camera;
+
 class MainWindow : public QMainWindow
 {
     Q_OBJECT
 
 public:
-    explicit MainWindow(QWidget *parent = nullptr);
+    explicit MainWindow(Camera *camera, QWidget *parent = nullptr);
     ~MainWindow() override;
 
 private:
     Ui::MainWindow *ui;
+    Camera *_camera = nullptr;
 };
 #endif // MAINWINDOW_H

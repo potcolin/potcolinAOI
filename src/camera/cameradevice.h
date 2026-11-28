@@ -13,6 +13,9 @@ public:
 
     bool open() override;
     bool close() override;
+
+private:
+    void logMessage();
 };
 
 #endif // CAMERADEVICE_H
