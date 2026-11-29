@@ -4,7 +4,7 @@ project(qmlTest VERSION 0.1 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-find_package(Qt6 REQUIRED COMPONENTS Quick)
+find_package(Qt6 REQUIRED COMPONENTS Quick Network)
 
 qt_standard_project_setup(REQUIRES 6.10)
 
@@ -15,6 +15,8 @@ endif()
 
 qt_add_executable(appqmlTest
     main.cpp
+    mainviewmodel.cpp mainviewmodel.h
+    weatherservice.cpp weatherservice.h
 )
 
 qt_add_qml_module(appqmlTest
@@ -34,8 +36,13 @@ set_target_properties(appqmlTest PROPERTIES
     WIN32_EXECUTABLE TRUE
 )
 
+# 源文件中含有中文字符串，需让 MSVC 按 UTF-8 解析
+target_compile_options(appqmlTest
+    PRIVATE $<$<CXX_COMPILER_ID:MSVC>:/utf-8>
+)
+
 target_link_libraries(appqmlTest
-    PRIVATE Qt6::Quick
+    PRIVATE Qt6::Quick Qt6::Network
 )
 
 install(TARGETS appqmlTest
