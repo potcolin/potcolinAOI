@@ -4,7 +4,7 @@
 #include <QString>
 #include <QStringList>
 
-#include "weatherservice.h"
+#include "services/weatherservice.h"
 
 class MainViewModel : public QObject
 {

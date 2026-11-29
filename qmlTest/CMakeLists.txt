@@ -16,8 +16,11 @@ endif()
 qt_add_executable(appqmlTest
     main.cpp
     mainviewmodel.cpp mainviewmodel.h
-    weatherservice.cpp weatherservice.h
+    services/weatherservice.cpp services/weatherservice.h
 )
+
+# 让源文件统一按工程根目录写 include 路径（如 "services/weatherservice.h"）
+target_include_directories(appqmlTest PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 
 qt_add_qml_module(appqmlTest
     URI qmlTest

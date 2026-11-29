@@ -3,7 +3,7 @@
 #include <QQmlContext>
 
 #include "mainviewmodel.h"
-#include "weatherservice.h"
+#include "services/weatherservice.h"
 
 int main(int argc, char *argv[])
 {
